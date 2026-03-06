@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia Olimpus | Materiais de Elite 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@700;800;900&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+  --red:#FF1F1F; --gold:#FFD100; --bg:#030303;
+  --s1:#0D0D0D; --s2:#161616; --bd:rgba(255,255,255,0.07);
+  --bdg:rgba(255,209,0,0.25); --muted:#666; --green:#00E676;
+  --fd:'Bebas Neue',sans-serif; --fc:'Barlow Condensed',sans-serif;
+  --fb:'Barlow',sans-serif; --fm:'Space Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:var(--fb)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#f0f0f0;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;font-family:var(--fb)}
+input{font-family:var(--fb);background:rgba(255,255,255,0.04);border:1px solid var(--bd);
+  color:#f0f0f0;border-radius:10px;padding:14px 18px;width:100%;font-size:14px;
+  transition:border-color .2s;outline:none}
+input:focus{border-color:var(--gold)}
+input::placeholder{color:var(--muted)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px}
+
+/* BG */
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 100%)}
+.bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,30,30,0.08) 0%,transparent 70%)}
+
+/* ALERT BAR */
+.alert-bar{position:relative;z-index:50;
+  background:linear-gradient(90deg,#900,var(--red),#900);
+  padding:9px 20px;text-align:center;font-family:var(--fm);
+  font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:12px}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--gold);
+  animation:pulse 1.2s ease infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;
+  background:rgba(3,3,3,0.95);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bd);padding:0 6%;
+  display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-size:20px;color:#000;font-weight:900}
+.logo-text{font-family:var(--fc);font-size:21px;font-weight:900;letter-spacing:1px}
+.logo-text span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:12px;font-weight:700;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.btn-outline{background:none;border:1px solid var(--bd);color:var(--muted);
+  padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;transition:all .2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-primary{background:linear-gradient(90deg,var(--red),#FF5500);
+  color:#fff;padding:10px 22px;border-radius:8px;font-size:12px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;transition:all .3s;
+  box-shadow:0 4px 20px rgba(255,31,31,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,31,31,.5)}
+
+/* VIEWS - JS controlled only */
+.view{display:none;position:relative;z-index:1;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{min-height:calc(100vh - 108px);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:80px 6% 60px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,209,0,.1);border:1px solid rgba(255,209,0,.3);
+  border-radius:50px;padding:7px 18px;font-size:11px;font-weight:700;
+  color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:32px}
+.hero h1{font-family:var(--fc);font-size:clamp(52px,10vw,118px);
+  font-weight:900;line-height:.9;margin-bottom:28px}
+.l-white{color:#fff;display:block}
+.l-red{color:var(--red);display:block}
+.l-gold{display:block;background:linear-gradient(90deg,var(--gold),#fff8a0,var(--gold));
+  background-size:200%;-webkit-background-clip:text;color:transparent;
+  animation:shimmer 3s linear infinite}
+@keyframes shimmer{from{background-position:0%}to{background-position:200%}}
+.hero-sub{font-size:clamp(15px,2.5vw,18px);color:#888;max-width:600px;
+  margin:0 auto 48px;line-height:1.7}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn-hero{padding:18px 40px;border-radius:12px;font-size:15px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;display:inline-flex;
+  align-items:center;gap:10px;transition:all .3s;cursor:pointer}
+.btn-hero-main{background:linear-gradient(90deg,var(--red),#FF5500);color:#fff;
+  box-shadow:0 8px 30px rgba(255,31,31,.4)}
+.btn-hero-main:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(255,31,31,.6)}
+.btn-hero-sec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#f0f0f0}
+.btn-hero-sec:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;
+  margin-top:70px;padding-top:40px;border-top:1px solid var(--bd)}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--fd);font-size:42px;line-height:1;
+  background:linear-gradient(90deg,var(--gold),#fff);
+  -webkit-background-clip:text;color:transparent}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:2px;margin-top:6px;font-weight:700}
+
+/* TRUST STRIP */
+.trust-strip{background:var(--s2);border-top:1px solid var(--bd);
+  border-bottom:1px solid var(--bd);padding:28px 6%;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:36px}
+.trust-block{display:flex;align-items:center;gap:12px}
+.trust-icon{width:44px;height:44px;border-radius:10px;
+  background:rgba(255,209,0,.1);border:1px solid rgba(255,209,0,.2);
+  display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold)}
+.trust-block b{font-size:13px;font-weight:700;display:block}
+.trust-block small{font-size:11px;color:var(--muted)}
+
+/* SECTION */
+.section{padding:80px 6%}
+.s-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--red);margin-bottom:10px;display:block}
+.s-title{font-family:var(--fc);font-size:clamp(30px,5vw,52px);font-weight:900;
+  line-height:1;color:#fff;margin-bottom:50px}
+.s-title span{color:var(--gold)}
+
+/* PRODUCT GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.pcard{background:var(--s1);border:1px solid var(--bd);border-radius:18px;
+  overflow:hidden;transition:all .3s}
+.pcard:hover{border-color:rgba(255,209,0,.25);transform:translateY(-6px);
+  box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pcard-img{position:relative;height:220px;overflow:hidden;background:#111}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.cbadge{position:absolute;top:14px;left:14px;background:var(--red);
+  color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;padding:5px 12px;border-radius:6px}
+.cbadge-gold{background:var(--gold);color:#000;left:auto;right:14px}
+.pcard-body{padding:24px}
+.pcard-cat{font-size:11px;color:var(--red);font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.pcard-name{font-family:var(--fc);font-size:22px;font-weight:800;
+  line-height:1.1;color:#fff;margin-bottom:12px}
+.pcard-desc{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.price-from{font-size:13px;color:var(--muted);text-decoration:line-through}
+.price-main{font-family:var(--fc);font-size:34px;font-weight:900;
+  color:var(--gold);line-height:1}
+.price-main small{font-size:18px}
+.price-parcel{font-size:12px;color:var(--muted);margin-top:3px;margin-bottom:18px}
+.btn-buy{width:100%;padding:15px;background:linear-gradient(90deg,var(--red),#FF5500);
+  color:#fff;border-radius:10px;font-size:14px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;transition:all .3s;display:flex;align-items:center;
+  justify-content:center;gap:8px;box-shadow:0 4px 20px rgba(255,31,31,.3)}
+.btn-buy:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,31,31,.5)}
+.card-trust{display:flex;gap:14px;margin-top:12px;flex-wrap:wrap}
+.ct{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.ct i{color:var(--green)}
+.empty-state{grid-column:1/-1;text-align:center;padding:80px 40px;
+  background:var(--s1);border-radius:18px;border:1px dashed var(--bd)}
+.empty-state i{font-size:50px;color:var(--muted);display:block;margin-bottom:20px}
+.empty-state p{color:var(--muted)}
+
+/* STEPS */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.scard{background:var(--s1);border:1px solid var(--bd);border-radius:18px;
+  padding:32px 28px;position:relative;transition:all .3s}
+.scard:hover{border-color:rgba(255,209,0,.2);transform:translateY(-4px)}
+.snum{font-family:var(--fd);font-size:72px;color:rgba(255,255,255,.04);
+  position:absolute;top:16px;right:20px;line-height:1}
+.sicon{width:50px;height:50px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,31,31,.2),rgba(255,85,0,.2));
+  border:1px solid rgba(255,31,31,.3);display:flex;align-items:center;
+  justify-content:center;font-size:22px;margin-bottom:20px}
+.stitle{font-family:var(--fc);font-size:22px;font-weight:800;margin-bottom:10px}
+.sdesc{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.tcard{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:28px;transition:.3s}
+.tcard:hover{border-color:rgba(255,209,0,.15)}
+.tstars{color:var(--gold);font-size:14px;margin-bottom:14px}
+.ttext{font-size:14px;color:#bbb;line-height:1.7;margin-bottom:18px}
+.tauthor{display:flex;align-items:center;gap:12px}
+.tavatar{width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;color:#000;flex-shrink:0}
+.tname{font-size:14px;font-weight:700}
+.trole{font-size:12px;color:var(--muted)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.87);
+  backdrop-filter:blur(8px);display:none;align-items:center;
+  justify-content:center;padding:20px}
+.modal-box{background:var(--s1);border:1px solid var(--bd);border-radius:24px;
+  padding:40px;max-width:480px;width:100%;transform:scale(.95);
+  transition:transform .3s;animation:scaleIn .3s ease forwards}
+@keyframes scaleIn{to{transform:scale(1)}}
+.mclose{float:right;background:none;color:var(--muted);font-size:20px;transition:.2s}
+.mclose:hover{color:#fff}
+.mtag{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--red);
+  text-transform:uppercase;margin-bottom:8px}
+.mtitle{font-family:var(--fc);font-size:32px;font-weight:900;
+  line-height:1.1;margin-bottom:6px}
+.msub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.mprod-box{background:rgba(255,209,0,.06);border:1px solid var(--bdg);
+  border-radius:12px;padding:16px 20px;margin-bottom:24px;
+  display:flex;align-items:center;justify-content:space-between}
+.mprod-name{font-size:15px;font-weight:700}
+.mprod-price{font-family:var(--fc);font-size:26px;font-weight:900;color:var(--gold)}
+.flabel{display:block;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.fgrp{margin-bottom:16px}
+.btn-wpp{width:100%;padding:18px;
+  background:linear-gradient(90deg,#128C7E,#25D366);color:#fff;border-radius:12px;
+  font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all .3s;margin-top:6px;box-shadow:0 6px 24px rgba(37,211,102,.3)}
+.btn-wpp:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.5)}
+.mgarantia{display:flex;align-items:center;gap:8px;font-size:12px;
+  color:var(--muted);margin-top:14px;justify-content:center;text-align:center}
+.mgarantia i{color:var(--green)}
+
+/* SALE POP */
+.sale-pop{position:fixed;bottom:24px;left:24px;z-index:998;
+  background:var(--s2);border:1px solid #333;border-left:4px solid var(--green);
+  border-radius:12px;padding:14px 18px;display:flex;align-items:flex-start;
+  gap:12px;max-width:320px;
+  transform:translateX(-400px);transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.sale-pop.show{transform:translateX(0)}
+.sp-icon{width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,#128C7E,#25D366);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:#fff;flex-shrink:0}
+.sp-top{font-size:11px;color:var(--muted)}
+.sp-name{font-size:14px;font-weight:700}
+.sp-prod{font-size:12px;color:var(--gold);margin-top:2px}
+
+/* LOGIN */
+#view-login{min-height:80vh;align-items:center;justify-content:center;padding:60px 6%}
+.login-box{background:var(--s1);border:1px solid var(--bd);border-radius:24px;
+  padding:48px;max-width:420px;width:100%;margin:auto}
+.lbadge{display:inline-flex;align-items:center;gap:8px;font-size:11px;
+  font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase;
+  background:rgba(255,31,31,.1);border:1px solid rgba(255,31,31,.2);
+  padding:5px 14px;border-radius:50px;margin-bottom:20px}
+.ltitle{font-family:var(--fc);font-size:38px;font-weight:900;line-height:1;margin-bottom:6px}
+.lsub{font-size:14px;color:var(--muted);margin-bottom:32px}
+.lerr{color:var(--red);font-size:13px;margin-bottom:12px;display:none}
+.btn-login{width:100%;padding:16px;border-radius:10px;
+  background:linear-gradient(90deg,var(--gold),#FFA500);
+  color:#000;font-size:14px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;transition:all .3s;margin-top:4px}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,209,0,.4)}
+.ldivider{height:1px;background:var(--bd);margin:24px 0}
+
+/* ADMIN */
+#view-admin{padding:60px 6%;min-height:80vh}
+.adm-header{display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.adm-title{font-family:var(--fc);font-size:36px;font-weight:900}
+.adm-title span{color:var(--gold)}
+.btn-danger{background:rgba(255,31,31,.12);border:1px solid rgba(255,31,31,.3);
+  color:var(--red);padding:10px 20px;border-radius:8px;font-size:13px;
+  font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:.2s}
+.btn-danger:hover{background:rgba(255,31,31,.2)}
+.adm-panel{background:var(--s1);border:1px solid var(--bdg);
+  border-radius:20px;padding:32px;margin-bottom:40px}
+.adm-panel-title{font-family:var(--fc);font-size:24px;font-weight:800;margin-bottom:6px}
+.adm-panel-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.flabel-adm{display:block;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.fgrp-adm{margin-bottom:16px}
+.btn-save{padding:15px 36px;border-radius:10px;
+  background:linear-gradient(90deg,var(--gold),#FFA500);
+  color:#000;font-size:14px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;transition:all .3s;margin-top:4px}
+.btn-save:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,209,0,.4)}
+.drop-area{border:2px dashed #333;border-radius:12px;padding:30px;
+  text-align:center;cursor:pointer;transition:.3s;position:relative;
+  margin-bottom:16px;overflow:hidden}
+.drop-area:hover{border-color:var(--gold);background:rgba(255,209,0,.03)}
+.drop-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop-preview{width:100%;height:140px;object-fit:cover;border-radius:8px;
+  margin-top:10px;display:none}
+.adm-list{display:grid;gap:14px}
+.adm-item{background:var(--s2);border:1px solid var(--bd);border-radius:14px;
+  padding:18px 22px;display:flex;align-items:center;gap:16px}
+.adm-item img{width:66px;height:66px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#1a1a1a}
+.adm-info{flex:1}
+.adm-icat{font-size:11px;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.adm-iname{font-family:var(--fc);font-size:19px;font-weight:800}
+.adm-iname-small{font-size:12px;color:var(--muted);margin-top:2px}
+.adm-price{font-family:var(--fm);color:var(--gold);font-size:17px;flex-shrink:0}
+.btn-del{width:36px;height:36px;border-radius:8px;flex-shrink:0;
+  background:rgba(255,31,31,.1);color:var(--red);
+  border:1px solid rgba(255,31,31,.2);display:flex;align-items:center;
+  justify-content:center;font-size:14px;transition:.2s}
+.btn-del:hover{background:rgba(255,31,31,.2)}
+
+/* FAB */
+.fab{position:fixed;bottom:24px;right:24px;z-index:997;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#128C7E,#25D366);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;color:#fff;box-shadow:0 6px 24px rgba(37,211,102,.5);
+  transition:.3s;text-decoration:none}
+.fab:hover{transform:scale(1.1)}
+
+/* FOOTER */
+footer{background:var(--s1);border-top:1px solid var(--bd);padding:70px 6% 36px;margin-top:80px;position:relative;z-index:1}
+.ftop{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;margin-bottom:50px}
+footer h4{font-family:var(--fc);font-size:15px;font-weight:800;
+  color:#fff;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+footer ul{list-style:none}
+footer ul li{font-size:13px;color:var(--muted);margin-bottom:10px;cursor:pointer;transition:color .2s}
+footer ul li:hover{color:var(--gold)}
+.fbrand-desc{font-size:14px;color:var(--muted);line-height:1.7;max-width:280px;margin-top:14px}
+.fsocial{display:flex;gap:10px;margin-top:18px}
+.fsoc{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.05);
+  border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--muted);transition:.2s;text-decoration:none}
+.fsoc:hover{border-color:var(--gold);color:var(--gold)}
+.fbottom{border-top:1px solid var(--bd);padding-top:26px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.fcopy{font-size:12px;color:var(--muted)}
+.fseals{display:flex;align-items:center;gap:16px}
+.fseal{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.fseal i{color:var(--green);font-size:15px}
+
+@media(max-width:900px){
+  .ftop{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .frow{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  header{padding:0 4%}
+  .hero,.section{padding-left:4%;padding-right:4%}
+  footer{padding:50px 4% 30px}
+  .ftop{grid-template-columns:1fr;gap:32px}
+  .adm-item{flex-wrap:wrap}
+  .modal-box{padding:26px 20px}
+  .login-box{padding:30px 22px}
+  .sale-pop{max-width:calc(100vw - 40px)}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<!-- ALERT BAR -->
+<div class="alert-bar">
+  <div class="pdot"></div>
+  Materiais 2026 disponíveis &mdash; Entrega digital imediata via WhatsApp
+  <div class="pdot"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="goTo('home')">
+    <div class="logo-icon">O</div>
+    <div class="logo-text">ACADEMIA <span>OLIMPUS</span></div>
+  </div>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="javascript:void(0)" onclick="goSection('vitrine')">Materiais</a></li>
+      <li><a href="javascript:void(0)" onclick="goSection('como-funciona')">Como Funciona</a></li>
+      <li><a href="javascript:void(0)" onclick="goSection('depoimentos')">Aprovados</a></li>
+    </ul>
+  </nav>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="btn-outline" onclick="goTo('login')"><i class="fas fa-user-shield" style="margin-right:6px"></i>Área VIP</button>
+    <button class="btn-primary" onclick="goSection('vitrine')">Ver Materiais</button>
+  </div>
+</header>
+
+<!-- VIEW: HOME -->
+<div id="view-home" class="view" style="display:block">
+  <section class="hero">
+    <div class="hero-badge"><i class="fas fa-bolt"></i> Materiais Atualizados 2026</div>
+    <h1>
+      <span class="l-white">A MENTALIDADE</span>
+      <span class="l-red">QUE SEPARA</span>
+      <span class="l-gold">OS APROVADOS</span>
+    </h1>
+    <p class="hero-sub">Curadoria técnica de materiais premium para concursos públicos. Para quem não aceita o segundo lugar.</p>
+    <div class="hero-btns">
+      <button class="btn-hero btn-hero-main" onclick="goSection('vitrine')">
+        <i class="fas fa-rocket"></i> Quero minha aprovação
+      </button>
+      <button class="btn-hero btn-hero-sec" onclick="goSection('como-funciona')">
+        <i class="fas fa-play-circle"></i> Como funciona
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num" id="cnt1">0</div>
+        <div class="stat-label">Aprovados</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="cnt2">0</div>
+        <div class="stat-label">Satisfação</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="cnt3">0</div>
+        <div class="stat-label">Materiais Entregues</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" style="font-size:28px">⚡ Imediato</div>
+        <div class="stat-label">Entrega Digital</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <div class="trust-strip">
+    <div class="trust-block">
+      <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+      <div><b>Garantia de 7 Dias</b><small>Devolução total sem burocracia</small></div>
+    </div>
+    <div class="trust-block">
+      <div class="trust-icon"><i class="fas fa-bolt"></i></div>
+      <div><b>Entrega Imediata</b><small>Material no WhatsApp em minutos</small></div>
+    </div>
+    <div class="trust-block">
+      <div class="trust-icon"><i class="fas fa-lock"></i></div>
+      <div><b>Pagamento Seguro</b><small>PIX, Cartão ou Boleto</small></div>
+    </div>
+    <div class="trust-block">
+      <div class="trust-icon"><i class="fas fa-headset"></i></div>
+      <div><b>Suporte Especializado</b><small>Seg a Sáb das 09h às 22h</small></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="vitrine">
+    <span class="s-tag">// Vitrine Elite</span>
+    <h2 class="s-title">Materiais <span>Disponíveis</span></h2>
+    <div class="pgrid" id="productGrid"></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="como-funciona" style="background:var(--s2)">
+    <span class="s-tag">// Processo</span>
+    <h2 class="s-title">Como <span>Funciona</span></h2>
+    <div class="sgrid">
+      <div class="scard"><div class="snum">01</div><div class="sicon">🎯</div><h3 class="stitle">Escolha o Material</h3><p class="sdesc">Navegue pela vitrine e selecione o material que vai turbinar seus estudos.</p></div>
+      <div class="scard"><div class="snum">02</div><div class="sicon">📝</div><h3 class="stitle">Confirme o Pedido</h3><p class="sdesc">Preencha seu nome e e-mail. Um pedido técnico e estruturado é gerado automaticamente.</p></div>
+      <div class="scard"><div class="snum">03</div><div class="sicon">💬</div><h3 class="stitle">Pague via PIX</h3><p class="sdesc">Você é direcionado ao WhatsApp. Confirmamos o pagamento e enviamos na hora.</p></div>
+      <div class="scard"><div class="snum">04</div><div class="sicon">🏆</div><h3 class="stitle">Seja Aprovado</h3><p class="sdesc">Material em mãos. Agora é com você. Foco total, mentalidade de aprovado.</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="depoimentos">
+    <span class="s-tag">// Aprovados</span>
+    <h2 class="s-title">Quem já <span>Conquistou</span></h2>
+    <div class="tgrid">
+      <div class="tcard"><div class="tstars">★★★★★</div><p class="ttext">"Passei no concurso da PF no primeiro ciclo com o material da Olimpus. A organização e o nível técnico são absurdos. Não existe nada igual no mercado."</p><div class="tauthor"><div class="tavatar">F</div><div><div class="tname">Felipe Andrade</div><div class="trole">Aprovado — PF Agente Federal</div></div></div></div>
+      <div class="tcard"><div class="tstars">★★★★★</div><p class="ttext">"Recebi o material em menos de 5 minutos após o pagamento. Conteúdo atualizado, direto ao ponto. Melhor custo-benefício que já vi."</p><div class="tauthor"><div class="tavatar">C</div><div><div class="tname">Carla Mendes</div><div class="trole">Aprovada — TRF 1ª Região</div></div></div></div>
+      <div class="tcard"><div class="tstars">★★★★★</div><p class="ttext">"Já tentei vários cursinhos. A Olimpus é diferente em qualidade e organização. Recomendo a todos que querem resultado de verdade."</p><div class="tauthor"><div class="tavatar">G</div><div><div class="tname">Gustavo Leal</div><div class="trole">Aprovado — PCDF Investigador</div></div></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- VIEW: LOGIN -->
+<div id="view-login" class="view" style="display:none">
+  <div class="login-box">
+    <div class="lbadge"><i class="fas fa-shield-alt"></i> Área Restrita</div>
+    <h2 class="ltitle">ACESSO VIP</h2>
+    <p class="lsub">Acesso restrito. Apenas usuários autorizados.</p>
+    <div class="fgrp">
+      <label class="flabel">E-mail</label>
+      <input type="email" id="loginEmail" placeholder="Digite seu e-mail">
+    </div>
+    <div class="fgrp">
+      <label class="flabel">Senha</label>
+      <input type="password" id="loginPass" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div id="lerr" class="lerr"><i class="fas fa-exclamation-circle"></i> Credenciais inválidas.</div>
+    <button class="btn-login" onclick="doLogin()"><i class="fas fa-unlock-alt" style="margin-right:8px"></i>Entrar no Painel</button>
+    <div class="ldivider"></div>
+    <p style="font-size:13px;text-align:center;color:var(--muted)">
+      <a href="javascript:void(0)" onclick="goTo('home')" style="color:var(--gold)">← Voltar para o site</a>
+    </p>
+  </div>
+</div>
+
+<!-- VIEW: ADMIN -->
+<div id="view-admin" class="view" style="display:none">
+  <div class="adm-header">
+    <div>
+      <div style="font-size:11px;color:var(--red);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">// Painel de Controle</div>
+      <h2 class="adm-title">GERENCIAR <span>MATERIAIS</span></h2>
+    </div>
+    <button class="btn-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt" style="margin-right:6px"></i>Sair</button>
+  </div>
+
+  <div class="adm-panel">
+    <h3 class="adm-panel-title">Adicionar Novo Material</h3>
+    <p class="adm-panel-sub">Preencha os dados abaixo. O produto aparece instantaneamente na vitrine.</p>
+    <div class="frow">
+      <div class="fgrp-adm">
+        <label class="flabel-adm">Nome do Material</label>
+        <input type="text" id="prodName" placeholder="Ex: Apostila PF Elite 2026">
+      </div>
+      <div class="fgrp-adm">
+        <label class="flabel-adm">Categoria</label>
+        <input type="text" id="prodCat" placeholder="Ex: Policial Federal">
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fgrp-adm">
+        <label class="flabel-adm">Preço Original (De)</label>
+        <input type="number" id="prodOrig" placeholder="Ex: 297.00" step="0.01">
+      </div>
+      <div class="fgrp-adm">
+        <label class="flabel-adm">Preço de Venda (Por)</label>
+        <input type="number" id="prodPrice" placeholder="Ex: 197.90" step="0.01">
+      </div>
+    </div>
+    <div class="fgrp-adm">
+      <label class="flabel-adm">Descrição Curta</label>
+      <input type="text" id="prodDesc" placeholder="Ex: Apostila completa com questões comentadas e gabarito">
+    </div>
+    <div class="fgrp-adm">
+      <label class="flabel-adm">Capa — Envie um arquivo</label>
+      <div class="drop-area" id="dropArea">
+        <input type="file" id="prodFile" accept="image/*" onchange="handleFile(this)">
+        <div style="font-size:30px;margin-bottom:8px">🖼️</div>
+        <p style="font-size:13px;color:var(--muted)">Clique ou arraste a imagem aqui<br><small>JPG, PNG, WEBP até 5MB</small></p>
+        <img id="dropPreview" class="drop-preview" alt="">
+      </div>
+    </div>
+    <div class="fgrp-adm">
+      <label class="flabel-adm">Ou URL da imagem</label>
+      <input type="text" id="prodUrl" placeholder="https://..." oninput="previewUrl(this.value)">
+    </div>
+    <button class="btn-save" onclick="saveProduct()">
+      <i class="fas fa-plus-circle" style="margin-right:8px"></i>Adicionar à Vitrine
+    </button>
+  </div>
+
+  <div>
+    <div style="font-family:var(--fc);font-size:26px;font-weight:900;margin-bottom:20px">
+      Vitrine Atual <span style="color:var(--muted);font-size:18px;font-family:var(--fb)" id="adminCount"></span>
+    </div>
+    <div class="adm-list" id="adminList"></div>
+  </div>
+</div>
+
+<!-- MODAL CHECKOUT -->
+<div class="modal-bg" id="modal" onclick="closeModalBg(event)">
+  <div class="modal-box">
+    <button class="mclose" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="mtag">📚 Academia Olimpus</div>
+    <h3 class="mtitle">CONFIRMAR<br>PEDIDO</h3>
+    <p class="msub">Preencha seus dados para finalizar via WhatsApp.</p>
+    <div class="mprod-box">
+      <div class="mprod-name" id="mProdName">—</div>
+      <div class="mprod-price" id="mProdPrice">—</div>
+    </div>
+    <div class="fgrp">
+      <label class="flabel">Seu Nome</label>
+      <input type="text" id="buyName" placeholder="Como prefere ser chamado?">
+    </div>
+    <div class="fgrp">
+      <label class="flabel">Seu E-mail</label>
+      <input type="email" id="buyEmail" placeholder="email@exemplo.com">
+    </div>
+    <button class="btn-wpp" onclick="confirmBuy()">
+      <i class="fab fa-whatsapp" style="font-size:20px"></i> Finalizar pelo WhatsApp
+    </button>
+    <div class="mgarantia"><i class="fas fa-shield-alt"></i> Seguro &bull; Dados protegidos &bull; Garantia 7 dias</div>
+  </div>
+</div>
+
+<!-- SALE POP -->
+<div class="sale-pop" id="salePop">
+  <div class="sp-icon"><i class="fab fa-whatsapp"></i></div>
+  <div>
+    <div class="sp-top">⚡ Compra realizada agora mesmo</div>
+    <div class="sp-name" id="spName">—</div>
+    <div class="sp-prod" id="spProd">—</div>
+  </div>
+</div>
+
+<!-- FAB WPP -->
+<a href="https://wa.me/5561995725537" target="_blank" class="fab" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <div>
+      <div class="logo" onclick="goTo('home')">
+        <div class="logo-icon">O</div>
+        <div class="logo-text">ACADEMIA <span>OLIMPUS</span></div>
+      </div>
+      <p class="fbrand-desc">Materiais de elite para concurseiros de alto rendimento. Curadoria técnica, entrega imediata, resultado garantido.</p>
+      <div class="fsocial">
+        <a href="#" class="fsoc"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="fsoc"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/5561995725537" target="_blank" class="fsoc"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <ul>
+        <li onclick="goSection('vitrine')">Materiais</li>
+        <li onclick="goSection('como-funciona')">Como Funciona</li>
+        <li onclick="goSection('depoimentos')">Aprovados</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Institucional</h4>
+      <ul><li>Termos de Uso</li><li>Política de Privacidade</li><li>Garantia 7 Dias</li></ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul>
+        <li><i class="fas fa-envelope" style="color:var(--gold);width:16px"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d6b7bdbbb5b9b0b596b1bbb7bfbaf8b5b9bb">[email&#160;protected]</a></li>
+        <li><i class="fas fa-clock" style="color:var(--gold);width:16px"></i> Seg–Sáb 09h–22h</li>
+        <li><i class="fab fa-whatsapp" style="color:var(--green);width:16px"></i> Atendimento imediato</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbottom">
+    <p class="fcopy">© 2026 Academia Olimpus. Todos os direitos reservados.</p>
+    <div class="fseals">
+      <div class="fseal"><i class="fas fa-shield-alt"></i> Site Seguro</div>
+      <div class="fseal"><i class="fas fa-lock"></i> Dados Protegidos</div>
+      <div class="fseal"><i class="fas fa-check-circle"></i> Garantia 7 Dias</div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ══════════════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════════════
+var WPP = "5561995725537";
+var ADMIN_EMAIL = "admin@olimpus.com";
+var ADMIN_PASS  = "admin";
+
+// ══════════════════════════════════════════════
+// DATA STORE — memória + localStorage opcional
+// ══════════════════════════════════════════════
+var _data = {
+  products: [
+    { id:1, nome:"Apostila PF Agente Federal 2026", cat:"Policial Federal",
+      desc:"Material completo com questões comentadas, gabarito e mapa mental.",
+      preco:197.90, orig:297.00,
+      img:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80" },
+    { id:2, nome:"Apostila OAB 1ª Fase — Completa", cat:"Ordem dos Advogados",
+      desc:"Toda a grade do exame, esquemas visuais e resumos estratégicos.",
+      preco:147.90, orig:247.00,
+      img:"https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=600&q=80" },
+    { id:3, nome:"PCDF Investigador — Pacote Elite", cat:"Polícia Civil DF",
+      desc:"Apostila + simulados + cronograma de estudos personalizado.",
+      preco:167.90, orig:267.00,
+      img:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80" }
+  ]
+};
+
+// Tenta restaurar do localStorage sem travar
+(function(){
+  try {
+    var saved = localStorage.getItem("olimpus_products");
+    if(saved){ var p = JSON.parse(saved); if(Array.isArray(p) && p.length) _data.products = p; }
+  } catch(e){}
+})();
+
+function saveData(){
+  try { localStorage.setItem("olimpus_products", JSON.stringify(_data.products)); } catch(e){}
+}
+
+// ══════════════════════════════════════════════
+// ROTEAMENTO — só muda display, sem CSS class battle
+// ══════════════════════════════════════════════
+var currentView = "home";
+
+function goTo(page){
+  var views = ["home","login","admin"];
+  for(var i=0; i<views.length; i++){
+    var el = document.getElementById("view-"+views[i]);
+    if(el) el.style.display = "none";
+  }
+  var target = document.getElementById("view-"+page);
+  if(!target) return;
+
+  if(page === "login"){
+    target.style.cssText = "display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:80vh; padding:60px 6%";
+  } else if(page === "admin"){
+    target.style.cssText = "display:block; padding:60px 6%; min-height:80vh";
+    renderAdminList();
+  } else {
+    target.style.display = "block";
+  }
+  currentView = page;
+  window.scrollTo(0, 0);
+}
+
+function goSection(id){
+  if(currentView !== "home") goTo("home");
+  setTimeout(function(){
+    var el = document.getElementById(id);
+    if(el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+  }, currentView !== "home" ? 400 : 0);
+}
+
+// ══════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════
+function doLogin(){
+  var e = document.getElementById("loginEmail").value.trim();
+  var p = document.getElementById("loginPass").value.trim();
+  var err = document.getElementById("lerr");
+  if(e === ADMIN_EMAIL && p === ADMIN_PASS){
+    err.style.display = "none";
+    try{ sessionStorage.setItem("olimpus_sess","1"); }catch(ex){}
+    goTo("admin");
+  } else {
+    err.style.display = "block";
+  }
+}
+function doLogout(){
+  try{ sessionStorage.removeItem("olimpus_sess"); }catch(e){}
+  goTo("home");
+}
+
+// ══════════════════════════════════════════════
+// RENDER PRODUCTS
+// ══════════════════════════════════════════════
+function renderProducts(){
+  var grid = document.getElementById("productGrid");
+  if(!grid) return;
+  var prods = _data.products;
+
+  if(prods.length === 0){
+    grid.innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><p>Nenhum material cadastrado ainda.</p></div>';
+    return;
+  }
+
+  var html = "";
+  for(var i=0; i<prods.length; i++){
+    var p = prods[i];
+    var disc = (p.orig && p.orig > p.preco) ? Math.round((1 - p.preco/p.orig)*100) : 0;
+    var imgFallback = "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80";
+    html += '<div class="pcard">';
+    html += '  <div class="pcard-img">';
+    html += '    <img src="'+(p.img||imgFallback)+'" alt="'+p.nome+'" onerror="this.src=\''+imgFallback+'\'">';
+    if(disc > 0) html += '    <div class="cbadge">-'+disc+'%</div>';
+    html += '    <div class="cbadge cbadge-gold">NOVO</div>';
+    html += '  </div>';
+    html += '  <div class="pcard-body">';
+    html += '    <div class="pcard-cat">'+(p.cat||"Material de Estudo")+'</div>';
+    html += '    <h3 class="pcard-name">'+p.nome+'</h3>';
+    if(p.desc) html += '    <p class="pcard-desc">'+p.desc+'</p>';
+    html += '    <div>';
+    if(disc > 0) html += '      <div class="price-from">De R$ '+parseFloat(p.orig).toFixed(2)+'</div>';
+    html += '      <div class="price-main"><small>R$</small> '+parseFloat(p.preco).toFixed(2).replace(".",",")+'</div>';
+    html += '      <div class="price-parcel">ou em até 12x no cartão</div>';
+    html += '    </div>';
+    html += '    <button class="btn-buy" onclick="openModal('+p.id+')"><i class="fas fa-bolt"></i> Quero Adquirir Agora</button>';
+    html += '    <div class="card-trust"><div class="ct"><i class="fas fa-check-circle"></i> Entrega imediata</div><div class="ct"><i class="fas fa-check-circle"></i> 7 dias de garantia</div></div>';
+    html += '  </div>';
+    html += '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+// MODAL CHECKOUT
+// ══════════════════════════════════════════════
+var activeProd = null;
+function openModal(id){
+  var p = null;
+  for(var i=0; i<_data.products.length; i++){
+    if(_data.products[i].id === id){ p = _data.products[i]; break; }
+  }
+  if(!p) return;
+  activeProd = p;
+  document.getElementById("mProdName").textContent = p.nome;
+  document.getElementById("mProdPrice").textContent = "R$ "+parseFloat(p.preco).toFixed(2).replace(".",",");
+  document.getElementById("buyName").value = "";
+  document.getElementById("buyEmail").value = "";
+  document.getElementById("modal").style.display = "flex";
+}
+function closeModal(){
+  document.getElementById("modal").style.display = "none";
+}
+function closeModalBg(e){
+  if(e.target === document.getElementById("modal")) closeModal();
+}
+function confirmBuy(){
+  if(!activeProd) return;
+  var name  = document.getElementById("buyName").value.trim();
+  var email = document.getElementById("buyEmail").value.trim();
+  if(!name){ document.getElementById("buyName").focus(); return; }
+  var msg = encodeURIComponent(
+    "*📚 ACADEMIA OLIMPUS — PEDIDO DE MATERIAL*\n" +
+    "━━━━━━━━━━━━━━━━━━━━━━━\n" +
+    "👤 *Nome:* " + name + "\n" +
+    "📧 *E-mail:* " + (email||"Não informado") + "\n" +
+    "━━━━━━━━━━━━━━━━━━━━━━━\n" +
+    "📖 *Material:* " + activeProd.nome + "\n" +
+    "🏷️ *Categoria:* " + (activeProd.cat||"—") + "\n" +
+    "💰 *Valor:* R$ " + parseFloat(activeProd.preco).toFixed(2) + "\n" +
+    "━━━━━━━━━━━━━━━━━━━━━━━\n" +
+    "_Pedido gerado via Academia Olimpus_\n" +
+    "_Aguardo instrução de pagamento (PIX)_ ✅"
+  );
+  window.open("https://wa.me/"+WPP+"?text="+msg, "_blank");
+  closeModal();
+}
+
+// ══════════════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════════════
+var pendingImg = "";
+
+function handleFile(input){
+  var file = input.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    pendingImg = e.target.result;
+    var prev = document.getElementById("dropPreview");
+    prev.src = pendingImg;
+    prev.style.display = "block";
+    document.getElementById("prodUrl").value = "";
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewUrl(url){
+  if(!url) return;
+  pendingImg = "";
+  var prev = document.getElementById("dropPreview");
+  prev.src = url;
+  prev.style.display = "block";
+}
+
+function saveProduct(){
+  var nome  = document.getElementById("prodName").value.trim();
+  var cat   = document.getElementById("prodCat").value.trim();
+  var desc  = document.getElementById("prodDesc").value.trim();
+  var preco = parseFloat(document.getElementById("prodPrice").value);
+  var orig  = parseFloat(document.getElementById("prodOrig").value);
+  var url   = document.getElementById("prodUrl").value.trim();
+
+  if(!nome || !preco || isNaN(preco)){
+    alert("Preencha pelo menos o Nome e o Preço de Venda!");
+    return;
+  }
+
+  _data.products.push({
+    id: Date.now(),
+    nome: nome, cat: cat, desc: desc,
+    preco: preco,
+    orig: (!isNaN(orig) && orig > preco) ? orig : null,
+    img: pendingImg || url || ""
+  });
+  saveData();
+
+  // limpar form
+  ["prodName","prodCat","prodDesc","prodPrice","prodOrig","prodUrl"].forEach(function(id){
+    document.getElementById(id).value = "";
+  });
+  pendingImg = "";
+  document.getElementById("dropPreview").style.display = "none";
+
+  renderAdminList();
+  renderProducts();
+  alert("✅ Material adicionado com sucesso!");
+}
+
+function deleteProduct(id){
+  if(!confirm("Excluir este material da vitrine?")) return;
+  _data.products = _data.products.filter(function(p){ return p.id !== id; });
+  saveData();
+  renderAdminList();
+  renderProducts();
+}
+
+function renderAdminList(){
+  var list  = document.getElementById("adminList");
+  var count = document.getElementById("adminCount");
+  if(!list) return;
+  var prods = _data.products;
+  if(count) count.textContent = "("+prods.length+")";
+
+  if(prods.length === 0){
+    list.innerHTML = '<p style="text-align:center;color:var(--muted);padding:40px">Nenhum material cadastrado.</p>';
+    return;
+  }
+
+  var html = "";
+  var fallback = "https://via.placeholder.com/66x66/111/666?text=O";
+  for(var i=0; i<prods.length; i++){
+    var p = prods[i];
+    html += '<div class="adm-item">';
+    html += '  <img src="'+(p.img||fallback)+'" onerror="this.src=\''+fallback+'\'" alt="">';
+    html += '  <div class="adm-info">';
+    html += '    <div class="adm-icat">'+(p.cat||"Geral")+'</div>';
+    html += '    <div class="adm-iname">'+p.nome+'</div>';
+    if(p.desc) html += '    <div class="adm-iname-small">'+p.desc+'</div>';
+    html += '  </div>';
+    html += '  <div class="adm-price">R$ '+parseFloat(p.preco).toFixed(2)+'</div>';
+    html += '  <button class="btn-del" onclick="deleteProduct('+p.id+')" title="Excluir"><i class="fas fa-trash"></i></button>';
+    html += '</div>';
+  }
+  list.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+// COUNTER ANIMATION
+// ══════════════════════════════════════════════
+function countTo(elId, target, suffix){
+  var el = document.getElementById(elId);
+  if(!el) return;
+  var cur = 0;
+  var steps = 80;
+  var inc = target / steps;
+  var timer = setInterval(function(){
+    cur = Math.min(cur + inc, target);
+    el.textContent = Math.floor(cur).toLocaleString("pt-BR") + (suffix||"");
+    if(cur >= target){ el.textContent = target.toLocaleString("pt-BR") + (suffix||""); clearInterval(timer); }
+  }, 18);
+}
+
+// ══════════════════════════════════════════════
+// SALE POPUP
+// ══════════════════════════════════════════════
+var names = ["Felipe A.","Carla M.","Marcos V.","Juliana S.","Gustavo L.","Bruna T.","Enzo P.","Amanda F."];
+var saleTimer = null;
+
+function showSalePop(){
+  var prods = _data.products;
+  if(!prods.length) return;
+  var n = names[Math.floor(Math.random()*names.length)];
+  var p = prods[Math.floor(Math.random()*prods.length)];
+  document.getElementById("spName").textContent = n + " acabou de adquirir";
+  document.getElementById("spProd").textContent = "📚 " + p.nome;
+  var el = document.getElementById("salePop");
+  el.classList.add("show");
+  clearTimeout(saleTimer);
+  saleTimer = setTimeout(function(){ el.classList.remove("show"); }, 5000);
+}
+
+// ══════════════════════════════════════════════
+// TECLADO
+// ══════════════════════════════════════════════
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeModal();
+});
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+window.onload = function(
